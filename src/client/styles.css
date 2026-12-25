@@ -949,9 +949,12 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .solo-guess-workspace .solo-hint-reveal { min-height: 40px; padding-block: 6px; }
 .game-stage-layout .guess-workspace.is-map-selection {
   display: grid;
+}
+.multiplayer-guess-workspace.is-map-selection {
   grid-template-rows: auto minmax(0, 1fr);
 }
 .solo-guess-workspace.is-map-selection {
+  /* Reserve separate rows for the hint and heading above the map grid. */
   grid-template-rows: auto auto minmax(0, 1fr);
 }
 .game-stage-layout .guess-workspace.is-map-selection .map-selection-heading { margin-bottom: 8px; }

@@ -11,6 +11,15 @@ function ruleBody(selector: string): string {
   return stylesheet.slice(start, end + 1);
 }
 
+describe("map selection layout", () => {
+  it("reserves a heading row above the maps even when solo adds a hint", () => {
+    const shared = ruleBody(".game-stage-layout .guess-workspace.is-map-selection");
+    expect(shared).not.toContain("grid-template-rows:");
+    expect(ruleBody(".solo-guess-workspace.is-map-selection")).toContain("grid-template-rows: auto auto minmax(0, 1fr)");
+    expect(ruleBody(".multiplayer-guess-workspace.is-map-selection")).toContain("grid-template-rows: auto minmax(0, 1fr)");
+  });
+});
+
 describe("room stacking order", () => {
   it("contains radar controls inside an isolated stacking context below the sticky header", () => {
     expect(ruleBody(".radar-image-wrap")).toContain("isolation: isolate");
