@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 264" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse" x="12" y="12">
+      <path d="M24 0H0v24" stroke="#acc8d1" stroke-opacity=".16"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".55" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="field">
+      <ellipse cx="180" cy="132" rx="180" ry="132" fill="url(#fade)"/>
+    </mask>
+    <linearGradient id="sweep" x1="0" x2=".45" y1="0" y2=".5">
+      <stop offset=".4" stop-color="#ff712c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff712c" stop-opacity=".29"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ff792f" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ff702d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g mask="url(#field)">
+    <path fill="url(#grid)" d="M0 0h360v264H0z"/>
+    <g fill="#27363c" stroke="#54666d" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M78 50h57v23h20v36h-29V96H98v41H69v-24H48V78h30zM174 25h30v16h31v12h-41v31h-20z"/>
+      <path d="M43 158h76v-29h17v29h26v23h-20v29h-31v-34H72v17H43zM165 210h19v-56h34v24h35v24h-17v16h-29v23h-42z"/>
+      <path d="M196 108h22V88h-17V70h27v9h29V52h37v46h-25v27h27v38h-51v-22h-33v-17h-16z"/>
+    </g>
+  </g>
+  <g stroke="#91abb5">
+    <circle cx="180" cy="132" r="116" stroke-opacity=".38"/>
+    <circle cx="180" cy="132" r="110" stroke-width="4" stroke-dasharray="1 7.64" stroke-opacity=".48"/>
+    <circle cx="180" cy="132" r="81" stroke-opacity=".44" stroke-dasharray="3 5"/>
+    <circle cx="180" cy="132" r="44" stroke-opacity=".36"/>
+    <path d="M37 132h286M180 2v260" stroke-opacity=".2"/>
+    <path d="M180 9v14m0 218v14M57 132h14m218 0h14M170 132h20m-10-10v20" stroke-width="2"/>
+  </g>
+  <path d="M180 132V16a116 116 0 0 1 94 48z" fill="url(#sweep)"/>
+  <path d="m180 132 94-68" stroke="#ff823e"/>
+  <circle cx="238" cy="90" r="28" fill="url(#glow)"/>
+  <circle cx="238" cy="90" r="12" stroke="#ff833c" stroke-width="2"/>
+  <circle cx="238" cy="90" r="4" fill="#fff6d4"/>
+  <path d="M238 70v12m0 16v12m-20-20h12m16 0h12" stroke="#ffb46c" stroke-width="1.5"/>
+  <path d="M306 37h12v12M42 49V37h12m264 178v12h-12m-252 0H42v-12" stroke="#849ba4" stroke-opacity=".7" stroke-width="2"/>
+</svg>

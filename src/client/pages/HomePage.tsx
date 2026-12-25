@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { nicknameSchema } from "../../shared/schemas";
 import { MAP_IDS, type MapId } from "../../shared/maps";
+import { MAX_ROUND_SCORE } from "../../shared/scoring";
 import type { QuestionDifficulty } from "../../shared/questionDifficulty";
 import {
   DEFAULT_ROOM_SETTINGS,
@@ -267,16 +268,15 @@ export function HomePage() {
 
   return (
     <main className="home-shell">
-      <div className="ambient ambient-one" aria-hidden="true" />
-      <div className="ambient ambient-two" aria-hidden="true" />
       <header className="home-hero" aria-labelledby="home-title">
         <div className="home-card">
-          <div className="eyebrow">SOLO · REAL-TIME MULTIPLAYER</div>
-          <h1 id="home-title">
-            CS2 MAP
-            <span>GUESSER</span>
-          </h1>
-          <p className="home-lead">Read the angle. Pinpoint the position. Beat the clock.</p>
+          <div className="home-intro">
+            <div className="eyebrow">SOLO · REAL-TIME MULTIPLAYER</div>
+            <h1 id="home-title">
+              CS2 MAP <span>GUESSER</span>
+            </h1>
+            <p className="home-lead">Guess the map and mark where the screenshot was taken.</p>
+          </div>
 
           {flow === "modes" && (
             <>
@@ -303,8 +303,12 @@ export function HomePage() {
                   onClick={startSolo}
                   disabled={busy}
                 >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="7" r="4" />
+                    <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+                  </svg>
                   <span>SINGLE PLAYER</span>
-                  <small id="single-player-mode-description">Configure a private practice session.</small>
+                  <small id="single-player-mode-description">Practice on your own.</small>
                   <b aria-hidden="true">→</b>
                 </button>
                 <button
@@ -316,8 +320,12 @@ export function HomePage() {
                   onClick={() => openFlow("multiplayer")}
                   disabled={busy}
                 >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.4a4 4 0 0 1 0 7.2M18 14.4a6 6 0 0 1 4 5.6v1" />
+                  </svg>
                   <span>MULTIPLAYER</span>
-                  <small id="multiplayer-mode-description">Create a match and invite up to four friends.</small>
+                  <small id="multiplayer-mode-description">Host a private match.</small>
                   <b aria-hidden="true">→</b>
                 </button>
                 <button
@@ -329,8 +337,11 @@ export function HomePage() {
                   onClick={() => openFlow("join")}
                   disabled={busy}
                 >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3h8v18h-8M2 12h13m-5-5 5 5-5 5" />
+                  </svg>
                   <span>JOIN ROOM</span>
-                  <small id="join-room-mode-description">Enter an existing five-character code.</small>
+                  <small id="join-room-mode-description">Enter a room code.</small>
                   <b aria-hidden="true">→</b>
                 </button>
               </div>
@@ -443,32 +454,32 @@ export function HomePage() {
 
       <section className="home-information" aria-labelledby="about-game">
         <div className="home-about">
-          <div className="eyebrow">KNOW THE MAPS</div>
-          <h2 id="about-game">Test Your Counter-Strike 2 Map Knowledge</h2>
+          <div className="eyebrow">HOW TO PLAY</div>
+          <h2 id="about-game">Think you know every angle?</h2>
           <p>
-            Study a real in-game screenshot, identify the CS2 map, and place your marker on its radar.
-            The closer your location guess is, the more points you earn. Correct players can also gain a
-            time bonus, so confident answers matter.
-          </p>
-          <p>
-            Practice alone in Single Player, or create a private room and share its five-character code for a
-            synchronized 2–5 player match. Every round reveals the answer and a detailed score breakdown.
+            Practice solo or host a match for 2–5 players. Share your five-character room code
+            and race your friends to find the same spot.
           </p>
         </div>
 
-        <div className="home-how-it-works">
-          <div className="eyebrow">HOW IT WORKS</div>
-          <h2>From Screenshot to Score</h2>
-          <ol>
-            <li><strong>Inspect</strong><span>Read the architecture, lighting, and landmarks in the screenshot.</span></li>
-            <li><strong>Locate</strong><span>Choose the map and pinpoint the position on its radar.</span></li>
-            <li><strong>Compete</strong><span>Compare distance, time, and points when the round is revealed.</span></li>
-          </ol>
-        </div>
+        <ol className="home-steps" aria-label="How to play">
+          <li>
+            <h3>Read the scene</h3>
+            <p>Study a real Counter-Strike&nbsp;2 screenshot. A shop sign or a roofline can give the map away.</p>
+          </li>
+          <li>
+            <h3>Mark the spot</h3>
+            <p>Pick the map and floor. Zoom in on the radar and mark where the player stood.</p>
+          </li>
+          <li>
+            <h3>Chase {MAX_ROUND_SCORE} points</h3>
+            <p>Closer guesses score higher. On the right map and floor, speed earns you a bonus.</p>
+          </li>
+        </ol>
       </section>
 
       <footer className="home-footer">
-        <span>CS2 Map Guesser</span>
+        <span>CS2 <b>Map Guesser</b></span>
         <p>An unofficial community game. Counter-Strike and related game assets belong to their respective owners.</p>
       </footer>
     </main>
